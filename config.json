@@ -13,6 +13,7 @@
         "archives": true,
         "apps": true,
         "magisk": true,
+        "configs": true,
         "others": true
     },
     "exclude_folders": ["WhatsApp", "Music", "Screenshots"]

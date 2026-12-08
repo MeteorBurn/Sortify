@@ -18,7 +18,7 @@ Sortify is a powerful **Magisk / KernelSU** module that automatically organizes 
 
 ### Core Sorting Features:
 * **⚡ Automatic Sorting:** Runs automatically in the background
-* **📂 Smart Categories:** Sorts Documents, Images, Videos, Audio, Archives, Apps, Magisk modules, and Others
+* **📂 Smart Categories:** Sorts Documents, Images, Videos, Audio, Archives, Apps, Magisk modules, Configs, and Others
 * **🛡️ Integrity Protection:** Skips hidden/incomplete files (`.crdownload`, `.partial`, `.tmp`)
 * **🗂️ Duplicate Detection:** Files whose name already exists in the target folder go to `/sdcard/Sortify/Duplicates`
 * **♻️ Recursive Scanning:** Scans subfolders with configurable depth
@@ -91,7 +91,7 @@ Sortify is a powerful **Magisk / KernelSU** module that automatically organizes 
 * **Log copy** is kept at `<Base Path>/sortify.log`
 
 **📂 File Categories:**
-* Category toggles for Documents, Images, Videos, Audio, Archives, Apps, Magisk modules, and Others
+* Category toggles for Documents, Images, Videos, Audio, Archives, Apps, Magisk modules, Configs, and Others
 * All category toggles are enabled by default
 * Disabled categories are skipped during sorting and are not moved into Others
 
@@ -114,6 +114,9 @@ You can force a sort immediately without waiting for the timer:
 ---
 
 ## 🧾 Changelog
+
+### Unreleased - MeteorBurn
+* **⚙️ Configs Category:** `json`, `xml`, `yaml`, `yml`, `toml`, `ini`, `conf`, `cfg`, `properties`, `ovpn` and `wg` files go to `Configs/` instead of `Others/` (toggle in WebUI, on by default, also after an update)
 
 ### Fork v4.4.0 (2026-11-12) - MeteorBurn
 * **🚀 WebUI from Magisk:** The **Action** button now opens the WebUI in WebUI X or KsuWebUI Standalone instead of running a sort; sorting moved to `sort.sh`

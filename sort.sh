@@ -123,6 +123,7 @@ classify_file() {
             ;;
         rar|7z|tar|gz|bz2|iso) sortify_category="Archives" ;;
         apk|xapk|apks) sortify_category="Apps" ;;
+        json|xml|yaml|yml|toml|ini|conf|cfg|properties|ovpn|wg) sortify_category="Configs" ;;
         *) sortify_category="Others" ;;
     esac
 }

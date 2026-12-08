@@ -11,7 +11,7 @@ SORTIFY_DEFAULT_MAX_DEPTH=5
 # Root of user-accessible shared storage. Overridable only via environment (tests).
 SORTIFY_STORAGE_ROOT="${SORTIFY_STORAGE_ROOT:-/sdcard}"
 
-SORTIFY_CATEGORY_DIRS="Documents Images Videos Audio Archives Apps Magisk Others Duplicates"
+SORTIFY_CATEGORY_DIRS="Documents Images Videos Audio Archives Apps Magisk Configs Others Duplicates"
 
 sortify_common_init() {
     SORTIFY_MODDIR="$1"
