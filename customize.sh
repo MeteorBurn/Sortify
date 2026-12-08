@@ -87,7 +87,8 @@ ui_print "  Sortify v${MODULE_VERSION} (vc${MODULE_VERSION_CODE})"
 ui_print "========================================="
 ui_print "  Auto-sorts downloaded files into"
 ui_print "  Documents, Images, Videos, Audio,"
-ui_print "  Archives, Apps, Magisk, and Others."
+ui_print "  Archives, Apps, Magisk, Configs,"
+ui_print "  and Others."
 ui_print ""
 if [ "$SORTIFY_CONFIG_PRESERVED" = "true" ]; then
     ENABLE_MODULE=$(sortify_config_get_bool "enabled" "$SORTIFY_DEFAULT_ENABLED")
