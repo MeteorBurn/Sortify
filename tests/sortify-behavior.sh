@@ -67,6 +67,10 @@ EOFCONFIG
 printf 'document\n' > "$DOWNLOAD_DIR/report.pdf"
 printf 'image\n' > "$DOWNLOAD_DIR/photo.jpg"
 printf 'other\n' > "$DOWNLOAD_DIR/nested/work/notes.unknown"
+# The test config has no "configs" key, as after an update: the category must default to on.
+printf '{}\n' > "$DOWNLOAD_DIR/settings.json"
+printf 'client\n' > "$DOWNLOAD_DIR/nested/work/home.ovpn"
+printf 'a: 1\n' > "$DOWNLOAD_DIR/Profile.YAML"
 printf 'excluded\n' > "$DOWNLOAD_DIR/nested/KeepMe/secret.jpg"
 
 printf 'existing\n' > "$BASE_DIR/Images/photo.jpg"
@@ -94,6 +98,10 @@ assert_file "$BASE_DIR/Duplicates/photo-1.jpg"
 assert_file "$BASE_DIR/Magisk/magisk-module.zip"
 assert_file "$BASE_DIR/Archives/plain.zip"
 assert_file "$BASE_DIR/Others/notes.unknown"
+assert_file "$BASE_DIR/Configs/settings.json"
+assert_file "$BASE_DIR/Configs/home.ovpn"
+assert_file "$BASE_DIR/Configs/Profile.YAML"
+assert_no_file "$BASE_DIR/Others/settings.json"
 
 assert_no_file "$BASE_DIR/Documents/report.pdf"
 assert_no_file "$BASE_DIR/Others/report.pdf"
