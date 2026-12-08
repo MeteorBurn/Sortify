@@ -1191,15 +1191,16 @@
                 const command = [
                     `MODDIR=${shellQuote(MODULE_DIR)}`,
                     `LOG=${shellQuote(LOG_PATH)}`,
-                    'echo "[$(date \'+%Y-%m-%d %H:%M:%S\')] Manual sort requested from WebUI." >> "$LOG"',
+                    'echo "[$(date \'+%Y-%m-%d %H:%M:%S\')] Manual sort from WebUI." >> "$LOG"',
                     'sh "$MODDIR/sort.sh" >> "$LOG" 2>&1',
                     'code=$?',
-                    'if [ "$code" -eq 0 ]; then echo "[$(date \'+%Y-%m-%d %H:%M:%S\')] Manual sort completed from WebUI." >> "$LOG"; else echo "[$(date \'+%Y-%m-%d %H:%M:%S\')] Manual sort failed from WebUI. Exit code: $code" >> "$LOG"; fi',
+                    '[ "$code" -eq 0 ] || echo "[$(date \'+%Y-%m-%d %H:%M:%S\')] Manual sort failed. Exit code: $code" >> "$LOG"',
                     'echo "__SORTIFY_EXIT__$code"'
                 ].join('; ');
 
                 const match = (await runShell(command)).match(/__SORTIFY_EXIT__(\d+)/);
-                const exitCode = match ? Number(match[1]) : 0;
+                // No marker means the command did not finish: treat it as a failure, not a success.
+                const exitCode = match ? Number(match[1]) : -1;
                 await loadLog();
                 if (exitCode !== 0) {
                     showToast('Sorting failed or was skipped. See the log.', true);
